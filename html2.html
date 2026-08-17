@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>إضافة مهمة - إدارة المهام</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, sans-serif; }
+    body { background: #f4f6f8; margin: 0; padding: 20px; }
+    nav { background: #fff; padding: 15px; border-radius: 8px; margin-bottom: 20px; display: flex; gap: 15px; }
+    nav a { text-decoration: none; color: #007bff; font-weight: bold; }
+    form { background: #fff; padding: 20px; border-radius: 8px; max-width: 400px; display: flex; flex-direction: column; gap: 15px; }
+    input, button { padding: 10px; border-radius: 5px; border: 1px solid #ccc; }
+    button { background: #28a745; color: white; border: none; cursor: pointer; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html">لوحة التحكم</a>
+    <a href="add-task.html">إضافة مهمة</a>
+    <a href="tasks.html">كل المهام</a>
+    <a href="completed.html">المهام المكتملة</a>
+    <a href="settings.html">الإعدادات</a>
+  </nav>
+
+  <h1>إضافة مهمة جديدة</h1>
+
+  <form id="taskForm">
+    <input type="text" id="taskTitle" placeholder="عنوان المهمة..." required>
+    <button type="submit">حفظ المهمة</button>
+  </form>
+
+  <script>
+    document.getElementById('taskForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const title = document.getElementById('taskTitle').value;
+      const tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+      
+      tasks.push({ id: Date.now(), title: title, completed: false });
+      localStorage.setItem('tasks', JSON.stringify(tasks));
+      
+      alert('تمت إضافة المهمة بنجاح!');
+      window.location.href = 'tasks.html';
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>كل المهام - إدارة المهام</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, sans-serif; }
+    body { background: #f4f6f8; margin: 0; padding: 20px; }
+    nav { background: #fff; padding: 15px; border-radius: 8px; margin-bottom: 20px; display: flex; gap: 15px; }
+    nav a { text-decoration: none; color: #007bff; font-weight: bold; }
+    ul { list-style: none; padding: 0; }
+    li { background: #fff; padding: 15px; margin-bottom: 10px; border-radius: 5px; display: flex; justify-content: space-between; align-items: center; }
+    .actions button { margin-right: 5px; padding: 5px 10px; border: none; border-radius: 3px; cursor: pointer; }
+    .complete-btn { background: #28a745; color: white; }
+    .delete-btn { background: #dc3545; color: white; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html">لوحة التحكم</a>
+    <a href="add-task.html">إضافة مهمة</a>
+    <a href="tasks.html">كل المهام</a>
+    <a href="completed.html">المهام المكتملة</a>
+    <a href="settings.html">الإعدادات</a>
+  </nav>
+
+  <h1>كل المهام</h1>
+  <ul id="taskList"></ul>
+
+  <script>
+    function renderTasks() {
+      const tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+      const list = document.getElementById('taskList');
+      list.innerHTML = '';
+
+      tasks.forEach(task => {
+        const li = document.createElement('li');
+        li.innerHTML = `
+          <span style="${task.completed ? 'text-decoration: line-through;' : ''}">${task.title}</span>
+          <div class="actions">
+            ${!task.completed ? `<button class="complete-btn" onclick="toggleTask(${task.id})">إكمال</button>` : ''}
+            <button class="delete-btn" onclick="deleteTask(${task.id})">حذف</button>
+          </div>
+        `;
+        list.appendChild(li);
+      });
+    }
+
+    function toggleTask(id) {
+      let tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+      tasks = tasks.map(t => t.id === id ? { ...t, completed: true } : t);
+      localStorage.setItem('tasks', JSON.stringify(tasks));
+      renderTasks();
+    }
+
+    function deleteTask(id) {
+      let tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+      tasks = tasks.filter(t => t.id !== id);
+      localStorage.setItem('tasks', JSON.stringify(tasks));
+      renderTasks();
+    }
+
+    renderTasks();
+  </script>
+
+</body>
+</html>

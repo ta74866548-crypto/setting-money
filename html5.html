@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>الإعدادات - إدارة المهام</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, sans-serif; }
+    body { background: #f4f6f8; margin: 0; padding: 20px; }
+    nav { background: #fff; padding: 15px; border-radius: 8px; margin-bottom: 20px; display: flex; gap: 15px; }
+    nav a { text-decoration: none; color: #007bff; font-weight: bold; }
+    .box { background: #fff; padding: 20px; border-radius: 8px; max-width: 400px; }
+    button { background: #dc3545; color: white; border: none; padding: 10px 15px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html">لوحة التحكم</a>
+    <a href="add-task.html">إضافة مهمة</a>
+    <a href="tasks.html">كل المهام</a>
+    <a href="completed.html">المهام المكتملة</a>
+    <a href="settings.html">الإعدادات</a>
+  </nav>
+
+  <h1>الإعدادات</h1>
+  
+  <div class="box">
+    <h3>إعادة ضبط النظام</h3>
+    <p>سيتم مسح جميع المهام المسجلة نهائياً.</p>
+    <button onclick="clearData()">مسح كافة البيانات</button>
+  </div>
+
+  <script>
+    function clearData() {
+      if (confirm('هل أنت تأكد من حذف جميع المهام؟')) {
+        localStorage.removeItem('tasks');
+        alert('تم مسح البيانات بنجاح!');
+        window.location.href = 'index.html';
+      }
+    }
+  </script>
+
+</body>
+</html>

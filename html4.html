@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>المهام المكتملة - إدارة المهام</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, sans-serif; }
+    body { background: #f4f6f8; margin: 0; padding: 20px; }
+    nav { background: #fff; padding: 15px; border-radius: 8px; margin-bottom: 20px; display: flex; gap: 15px; }
+    nav a { text-decoration: none; color: #007bff; font-weight: bold; }
+    ul { list-style: none; padding: 0; }
+    li { background: #fff; padding: 15px; margin-bottom: 10px; border-radius: 5px; color: #28a745; text-decoration: line-through; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html">لوحة التحكم</a>
+    <a href="add-task.html">إضافة مهمة</a>
+    <a href="tasks.html">كل المهام</a>
+    <a href="completed.html">المهام المكتملة</a>
+    <a href="settings.html">الإعدادات</a>
+  </nav>
+
+  <h1>المهام المكتملة</h1>
+  <ul id="completedList"></ul>
+
+  <script>
+    const tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+    const completedTasks = tasks.filter(t => t.completed);
+    const list = document.getElementById('completedList');
+
+    if (completedTasks.length === 0) {
+      list.innerHTML = '<li>لا توجد مهام مكتملة بعد.</li>';
+    } else {
+      completedTasks.forEach(task => {
+        const li = document.createElement('li');
+        li.textContent = task.title;
+        list.appendChild(li);
+      });
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>لوحة التحكم - إدارة المهام</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, sans-serif; }
+    body { background: #f4f6f8; margin: 0; padding: 20px; }
+    nav { background: #fff; padding: 15px; border-radius: 8px; margin-bottom: 20px; display: flex; gap: 15px; }
+    nav a { text-decoration: none; color: #007bff; font-weight: bold; }
+    .card-container { display: flex; gap: 20px; }
+    .card { background: #fff; padding: 20px; border-radius: 8px; flex: 1; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+    .card h3 { margin: 0 0 10px; color: #555; }
+    .card p { font-size: 24px; font-weight: bold; margin: 0; color: #007bff; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html">لوحة التحكم</a>
+    <a href="add-task.html">إضافة مهمة</a>
+    <a href="tasks.html">كل المهام</a>
+    <a href="completed.html">المهام المكتملة</a>
+    <a href="settings.html">الإعدادات</a>
+  </nav>
+
+  <h1>لوحة التحكم</h1>
+  
+  <div class="card-container">
+    <div class="card">
+      <h3>إجمالي المهام</h3>
+      <p id="totalTasks">0</p>
+    </div>
+    <div class="card">
+      <h3>المهام المكتملة</h3>
+      <p id="completedTasks">0</p>
+    </div>
+  </div>
+
+  <script>
+    const tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+    document.getElementById('totalTasks').textContent = tasks.length;
+    document.getElementById('completedTasks').textContent = tasks.filter(t => t.completed).length;
+  </script>
+
+</body>
+</html>
